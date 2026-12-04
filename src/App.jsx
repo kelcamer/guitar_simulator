@@ -256,7 +256,7 @@ export default function App() {
 
       <section className="card">
         <div className="card-head">
-          <h2>Fretboard</h2>
+          <h2>Fretboard <span className="persp">From Player's Perspective</span></h2>
           <div className="readout" aria-live="polite">{lastNote}</div>
         </div>
         <Fretboard chord={CHORDS[shownChord]} chordName={shownChord} vib={vib} onPluck={pluck} />
@@ -441,8 +441,8 @@ function Fretboard({ chord, chordName, vib, onPluck }) {
         }}
         onPointerCancel={() => (down.current = false)}
       >
-        {/* high E on top, like looking down at a guitar */}
-        {[5, 4, 3, 2, 1, 0].map((s) => (
+        {/* player's perspective: low E on top (closest to your face), high E at the bottom */}
+        {[0, 1, 2, 3, 4, 5].map((s) => (
           <div className="string-row" key={s}>
             <span className="tuning" title={`String ${6 - s}`}>
               {STRINGS[s].name}
