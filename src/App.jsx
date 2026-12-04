@@ -87,15 +87,15 @@ export default function App() {
   const [saveName, setSaveName] = useState('');
   const [perspective, setPerspective] = useState(() => {
     try {
-      return localStorage.getItem('guitar-sim-perspective') === 'default' ? 'default' : 'player';
+      return localStorage.getItem('guitar-sim-perspective-v2') === 'player' ? 'player' : 'default';
     } catch {
-      return 'player';
+      return 'default';
     }
   });
   const choosePerspective = (v) => {
     setPerspective(v);
     try {
-      localStorage.setItem('guitar-sim-perspective', v);
+      localStorage.setItem('guitar-sim-perspective-v2', v);
     } catch {}
   };
   const [lastNote, setLastNote] = useState('Click or drag across the strings!');
