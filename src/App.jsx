@@ -402,7 +402,7 @@ export default function App() {
         </div>
       </section>
 
-      <footer className="build">Build {__BUILD__} · strings: low E on top (player's view)</footer>
+      <footer className="build">Build {__BUILD__} · low E on bottom (player's view)</footer>
     </div>
   );
 }
@@ -455,8 +455,8 @@ function Fretboard({ chord, chordName, vib, onPluck }) {
         }}
         onPointerCancel={() => (down.current = false)}
       >
-        {/* player's perspective: low E on top (closest to your face), high E at the bottom */}
-        {[0, 1, 2, 3, 4, 5].map((s) => (
+        {/* player's perspective: high E on top, low E at the bottom (the string you look down at) */}
+        {[5, 4, 3, 2, 1, 0].map((s) => (
           <div className="string-row" key={s}>
             <span className="tuning" title={`String ${6 - s}`}>
               {STRINGS[s].name}
