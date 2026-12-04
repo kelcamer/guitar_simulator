@@ -459,8 +459,6 @@ function Fretboard({ chord, chordName, vib, onPluck }) {
                   data-f={f}
                   title={`${noteName(STRINGS[s].midi + f)}`}
                 >
-                  {f > 0 && s === 2 && INLAYS.includes(f) && <i className="inlay" />}
-                  {f === 12 && (s === 1 || s === 3) && <i className="inlay dbl" />}
                   <span
                     key={vib[s] || 0}
                     className={'wire' + (vib[s] ? ' vib' : '')}
@@ -472,6 +470,20 @@ function Fretboard({ chord, chordName, vib, onPluck }) {
               );
             })}
           </div>
+        ))}
+      </div>
+      <div className="markers" aria-hidden="true">
+        <span className="tuning" />
+        {frets.map((f) => (
+          <span key={f} className="mk">
+            {INLAYS.includes(f) && <i className="marker" />}
+            {f === 12 && (
+              <>
+                <i className="marker" />
+                <i className="marker" />
+              </>
+            )}
+          </span>
         ))}
       </div>
       <div className="chordtag">Showing: <b>{chordName}</b></div>
