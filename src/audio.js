@@ -176,3 +176,22 @@ export function strum(frets, direction = 'down', { when = 0, velocity = 0.8, spr
 export function getTime() {
   return getCtx().currentTime;
 }
+
+/**
+ * Browsers (iOS Safari especially) only allow audio to start from a finished
+ * tap/click/key press, not from pointerdown. Unlock on the first of those.
+ */
+export function installAudioUnlock() {
+  const events = ['touchend', 'pointerup', 'click', 'keydown'];
+  const unlock = () => {
+    const c = getCtx();
+    const b = c.createBuffer(1, 1, 22050);
+    const src = c.createBufferSource();
+    src.buffer = b;
+    src.connect(c.destination);
+    src.start(0);
+    if (c.state === 'running') events.forEach((e) => window.removeEventListener(e, unlock, true));
+    else c.resume().then(() => events.forEach((e) => window.removeEventListener(e, unlock, true)));
+  };
+  events.forEach((e) => window.addEventListener(e, unlock, true));
+}
