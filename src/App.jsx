@@ -119,14 +119,26 @@ export default function App() {
     [flash]
   );
 
+  // After a manual strum/chord click, keep showing that chord for a few seconds
+  // even while the loop is playing (otherwise the board snaps back to the loop's chord).
+  const [manual, setManual] = useState(false);
+  const manualTimer = useRef(null);
+  const holdManual = useCallback(() => {
+    setManual(true);
+    clearTimeout(manualTimer.current);
+    manualTimer.current = setTimeout(() => setManual(false), 3000);
+  }, []);
+  useEffect(() => () => clearTimeout(manualTimer.current), []);
+
   const doStrum = useCallback(
     (chordName, dir, opts = {}) => {
+      holdManual();
       const c = getCtx();
       const frets = CHORDS[chordName];
       const hits = strum(frets, dir, { spread: live.current.spread / 1000, ...opts });
       hits.forEach((h) => later(() => flash(h.string), (h.time - c.currentTime) * 1000));
     },
-    [flash, later]
+    [flash, later, holdManual]
   );
 
   /* ---------- sequencer ---------- */
@@ -245,7 +257,7 @@ export default function App() {
       return n;
     });
 
-  const shownChord = playing && pos.step >= 0 ? progression[pos.bar] : activeChord;
+  const shownChord = !manual && playing && pos.step >= 0 ? progression[pos.bar] : activeChord;
 
   return (
     <div className="app">
