@@ -149,3 +149,8 @@ select, .text {
 .marker { width: 14px; height: 14px; border-radius: 50%; background: #ffd166; box-shadow: 0 0 6px rgba(255, 209, 102, 0.6); }
 
 .build { text-align: center; color: #6f6490; font-size: 0.75rem; margin-top: 8px; }
+
+.persp-toggle { display: inline-flex; background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 999px; padding: 3px; gap: 2px; }
+.persp-toggle button { background: none; border: 0; border-radius: 999px; padding: 5px 14px; font-size: 0.8rem; color: #bfb3d9; }
+.persp-toggle button:hover:not(.on) { color: #fff; }
+.persp-toggle button.on { background: #ffd166; color: #2a1a00; font-weight: 700; }

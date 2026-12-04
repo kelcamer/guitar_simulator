@@ -12,6 +12,9 @@ import {
 const FRETS = 12;
 const INLAYS = [3, 5, 7, 9];
 const STEPS = 16;
+// string indexes top -> bottom (0 = low E)
+const PLAYER_ORDER = [5, 4, 3, 2, 1, 0]; // low E at the bottom
+const DEFAULT_ORDER = [0, 1, 2, 3, 4, 5]; // low E on top
 
 // frets from low E -> high E, -1 = string not played
 const CHORDS = {
@@ -82,6 +85,19 @@ export default function App() {
   const [vib, setVib] = useState({}); // string index -> counter, for animation
   const [saved, setSaved] = useState(loadSaved);
   const [saveName, setSaveName] = useState('');
+  const [perspective, setPerspective] = useState(() => {
+    try {
+      return localStorage.getItem('guitar-sim-perspective') === 'default' ? 'default' : 'player';
+    } catch {
+      return 'player';
+    }
+  });
+  const choosePerspective = (v) => {
+    setPerspective(v);
+    try {
+      localStorage.setItem('guitar-sim-perspective', v);
+    } catch {}
+  };
   const [lastNote, setLastNote] = useState('Click or drag across the strings!');
 
   // refs so the audio scheduler always reads fresh values
@@ -268,10 +284,28 @@ export default function App() {
 
       <section className="card">
         <div className="card-head">
-          <h2>Fretboard <span className="persp">From Player's Perspective</span></h2>
+          <h2>Fretboard</h2>
+          <div className="persp-toggle" role="radiogroup" aria-label="Fretboard perspective">
+            <button
+              role="radio"
+              aria-checked={perspective === 'player'}
+              className={perspective === 'player' ? 'on' : ''}
+              onClick={() => choosePerspective('player')}
+            >
+              Player's Perspective
+            </button>
+            <button
+              role="radio"
+              aria-checked={perspective === 'default'}
+              className={perspective === 'default' ? 'on' : ''}
+              onClick={() => choosePerspective('default')}
+            >
+              Default Perspective
+            </button>
+          </div>
           <div className="readout" aria-live="polite">{lastNote}</div>
         </div>
-        <Fretboard chord={CHORDS[shownChord]} chordName={shownChord} vib={vib} onPluck={pluck} />
+        <Fretboard chord={CHORDS[shownChord]} chordName={shownChord} vib={vib} onPluck={pluck} order={perspective === 'player' ? PLAYER_ORDER : DEFAULT_ORDER} />
         <div className="row">
           <span className="label">Chord</span>
           <div className="chips">
@@ -402,12 +436,12 @@ export default function App() {
         </div>
       </section>
 
-      <footer className="build">Build {__BUILD__} · low E on bottom (player's view)</footer>
+      <footer className="build">Build {__BUILD__} · {perspective === 'player' ? "player's perspective" : 'default perspective'}</footer>
     </div>
   );
 }
 
-function Fretboard({ chord, chordName, vib, onPluck }) {
+function Fretboard({ chord, chordName, vib, onPluck, order }) {
   const board = useRef(null);
   const last = useRef(null);
 
@@ -455,8 +489,7 @@ function Fretboard({ chord, chordName, vib, onPluck }) {
         }}
         onPointerCancel={() => (down.current = false)}
       >
-        {/* player's perspective: high E on top, low E at the bottom (the string you look down at) */}
-        {[5, 4, 3, 2, 1, 0].map((s) => (
+        {order.map((s) => (
           <div className="string-row" key={s}>
             <span className="tuning" title={`String ${6 - s}`}>
               {STRINGS[s].name}
