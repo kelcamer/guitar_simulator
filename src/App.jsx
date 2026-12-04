@@ -401,6 +401,8 @@ export default function App() {
           </div>
         </div>
       </section>
+
+      <footer className="build">Build {__BUILD__} · strings: low E on top (player's view)</footer>
     </div>
   );
 }

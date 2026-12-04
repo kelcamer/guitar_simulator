@@ -147,3 +147,5 @@ select, .text {
 .markers { display: grid; grid-template-columns: 44px 56px repeat(12, minmax(64px, 1fr)); min-width: 860px; margin-top: 8px; }
 .markers .mk { display: flex; justify-content: center; align-items: center; gap: 10px; height: 20px; }
 .marker { width: 14px; height: 14px; border-radius: 50%; background: #ffd166; box-shadow: 0 0 6px rgba(255, 209, 102, 0.6); }
+
+.build { text-align: center; color: #6f6490; font-size: 0.75rem; margin-top: 8px; }
